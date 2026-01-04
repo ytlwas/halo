@@ -1,0 +1,30 @@
+name: Build and Deploy Halo Blog
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up JDK
+        uses: actions/setup-java@v2
+        with:
+          java-version: '11' # 根据你的Halo版本选择合适的Java版本
+          distribution: 'adopt'
+
+      - name: Build Halo Blog
+        run: hexo generate --config source/_config.yml
+          # 这里添加构建Halo为静态站点的命令，例如使用Hexo或其他工具
+          # 例如: hexo generate --config source/_config.yml
+          
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public # 根据你的构建输出目录调整
